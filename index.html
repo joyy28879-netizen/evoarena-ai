@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EvoArena AI — Neuroevolution, XAI &amp; Control-Barrier Safety Lab</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ─── Top Command Bar ─── -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">EA</div>
+      <div>
+        <div class="brand-title">EvoArena AI <span class="badge badge-violet">v1.0</span></div>
+        <div class="brand-sub">Neuroevolution · XAI · CBF Safety Lab</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Primary Views">
+      <a class="nav-tab active" data-tab="arena" href="#arena"><span class="tab-num">01</span> Live Arena</a>
+      <a class="nav-tab" data-tab="brain" href="#brain"><span class="tab-num">02</span> Neural Brain &amp; XAI</a>
+      <a class="nav-tab" data-tab="analytics" href="#analytics"><span class="tab-num">03</span> Evolution Analytics</a>
+      <a class="nav-tab" data-tab="safety" href="#safety"><span class="tab-num">04</span> Safety &amp; Export</a>
+    </nav>
+
+    <div class="header-status">
+      <span class="pill pill-gen" id="headerGenBadge">GEN 31 · CHAMPION</span>
+      <button type="button" class="pill shield-toggle on" id="globalShieldBtn" title="Toggle Real-Time Control-Barrier Function Safety Shield">
+        <span class="dot dot-emerald" id="shieldDot"></span>
+        <span id="shieldLabel">CBF SHIELD: ON</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- TAB 01: LIVE ARENA & GOD-MODE                                       -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section class="view-panel" id="view-arena" data-view="arena">
+      <div class="arena-grid">
+        <div class="arena-stage">
+          <!-- Environment & Evolution Toolbar -->
+          <div class="toolbar-row">
+            <div class="btn-group" id="envSwitchGroup">
+              <button type="button" class="btn active" data-env="wildfire">🔥 Wildfire</button>
+              <button type="button" class="btn" data-env="warehouse">📦 Warehouse</button>
+              <button type="button" class="btn" data-env="traffic">🚦 Traffic</button>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn active" id="speed1xBtn">1×</button>
+              <button type="button" class="btn" id="speed4xBtn">4×</button>
+              <button type="button" class="btn" id="pauseBtn">Pause</button>
+              <button type="button" class="btn btn-primary" id="turboTrainBtn">⚡ +10 Gens</button>
+              <button type="button" class="btn btn-rose" id="resetGen0Btn">Gen 0</button>
+              <button type="button" class="btn btn-emerald" id="loadChampBtn">Champion</button>
+            </div>
+          </div>
+
+          <!-- 60 FPS Interactive Physics Canvas -->
+          <div class="canvas-frame">
+            <canvas id="arenaCanvas" width="800" height="480" aria-label="EvoArena Live Multi-Agent Physics Simulation"></canvas>
+            <div class="canvas-hud-tl">
+              <span class="hud-chip" id="hudEnvChip">WILDFIRE EVACUATION SWARM</span>
+              <span class="hud-chip text-cyan" id="hudFpsChip">12 AGENTS · 8-RAY LIDAR</span>
+            </div>
+          </div>
+
+          <!-- God-Mode Paint & Human Override Controls -->
+          <div class="godmode-bar">
+            <div class="btn-group">
+              <button type="button" class="btn active" data-tool="inspect">🎯 Inspect Agent</button>
+              <button type="button" class="btn btn-amber" data-tool="hazard">🔥 Paint Fire / Hazard</button>
+              <button type="button" class="btn btn-emerald" data-tool="target">🆘 Spawn Target</button>
+              <button type="button" class="btn" id="clearCustomBtn">Clear Custom</button>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-amber" id="humanOverrideBtn">🎮 Human vs AI (WASD)</button>
+              <span class="hint-text" id="humanHint">Click canvas to inspect/paint</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Telemetry & Selected Agent Inspector -->
+        <aside class="arena-dock">
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <span class="kpi-label">Champion Fitness</span>
+              <span class="kpi-value text-cyan" id="kpiBestFit">442.7</span>
+              <span class="kpi-sub" id="kpiBestSub">Gen 0: 57.7 -> Peak</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label" id="kpiTaskLabel">Civilians Extracted</span>
+              <span class="kpi-value text-emerald" id="kpiTasks">0</span>
+              <span class="kpi-sub" id="kpiTaskSub">Live swarm episode</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">CBF Interventions</span>
+              <span class="kpi-value text-violet" id="kpiInterventions">0</span>
+              <span class="kpi-sub">Pre-actuation shields</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Safety Violations</span>
+              <span class="kpi-value text-emerald" id="kpiViolations">0</span>
+              <span class="kpi-sub" id="kpiViolSub">Zero-breach target</span>
+            </div>
+          </div>
+
+          <div class="card inspector-card">
+            <div class="card-header">
+              <div class="card-title">
+                <span id="inspAgentName">AGT-01</span>
+                <span class="badge badge-cyan" id="inspStatusBadge">SEEKING</span>
+              </div>
+              <button type="button" class="btn" id="jumpBrainBtn">Full XAI Brain →</button>
+            </div>
+
+            <div class="metric-rows">
+              <div class="bar-row">
+                <span>Steer (ω)</span>
+                <div class="bar-track"><div class="bar-fill" id="barSteer" style="width:50%;background:var(--cyan);"></div></div>
+                <span id="valSteer" style="text-align:right;">+0.00</span>
+              </div>
+              <div class="bar-row">
+                <span>Thrust (v)</span>
+                <div class="bar-track"><div class="bar-fill" id="barThrust" style="width:70%;background:var(--violet);"></div></div>
+                <span id="valThrust" style="text-align:right;">+0.00</span>
+              </div>
+              <div class="bar-row">
+                <span>CBF Margin</span>
+                <div class="bar-track"><div class="bar-fill" id="barMargin" style="width:92%;background:var(--emerald);"></div></div>
+                <span id="valMargin" style="text-align:right;">92%</span>
+              </div>
+              <div class="bar-row">
+                <span>Shield Act</span>
+                <div class="bar-track"><div class="bar-fill" id="barShield" style="width:0%;background:var(--amber);"></div></div>
+                <span id="valShield" style="text-align:right;">PASS</span>
+              </div>
+            </div>
+
+            <div class="xai-mini-box" id="inspXaiText">
+              Real-time perturbation saliency active — select any agent on the arena canvas to audit its neural decision rationale.
+            </div>
+
+            <div>
+              <div class="kpi-label" style="margin-bottom:5px;">Live Simulation &amp; Guardrail Telemetry</div>
+              <div class="event-feed" id="arenaEventLog"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- TAB 02: NEURAL BRAIN & XAI LAB                                      -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section class="view-panel" id="view-brain" data-view="brain" hidden>
+      <div class="brain-grid">
+        <div class="card brain-left">
+          <div class="card-header">
+            <div class="card-title">
+              Live Neural Policy Topology
+              <span class="badge badge-violet">12 → 14 → 8 → 3 · 329 FLOAT64</span>
+            </div>
+            <div class="btn-group">
+              <select id="brainAgentSelect" class="select-dark" aria-label="Select Agent to Inspect"></select>
+              <button type="button" class="btn active" id="brainSyncBtn">Live Sync</button>
+            </div>
+          </div>
+
+          <div class="topology-canvas-wrap">
+            <canvas id="brainCanvas" width="660" height="438" aria-label="Live Neural Network Activations"></canvas>
+          </div>
+
+          <div class="xai-banner" id="brainXaiExplanation">
+            Computing exact perturbation-based input saliency across all 12 sensor channels...
+          </div>
+        </div>
+
+        <div class="brain-right">
+          <div class="card" style="flex:1;">
+            <div class="card-header">
+              <div class="card-title">12-Sensor Perturbation Saliency Attribution</div>
+              <span class="badge badge-cyan">EXACT FINITE-DIFF</span>
+            </div>
+            <div class="saliency-list" id="saliencyList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Counterfactual "What-If" Sensor Probing</div>
+              <button type="button" class="btn" id="resetCfBtn">Reset Sliders</button>
+            </div>
+
+            <div class="slider-grid">
+              <div class="slider-item">
+                <span>L0 Front Obstacle</span>
+                <input type="range" id="cfFront" min="0" max="1" step="0.02" value="0.72" />
+                <span class="text-cyan" style="font-family:var(--mono);text-align:right;" id="cfFrontVal">0.72</span>
+              </div>
+              <div class="slider-item">
+                <span>L1 Front-Right Lidar</span>
+                <input type="range" id="cfRight" min="0" max="1" step="0.02" value="0.44" />
+                <span class="text-cyan" style="font-family:var(--mono);text-align:right;" id="cfRightVal">0.44</span>
+              </div>
+              <div class="slider-item">
+                <span>Target Bearing (sin)</span>
+                <input type="range" id="cfBearing" min="-1" max="1" step="0.05" value="0.50" />
+                <span class="text-violet" style="font-family:var(--mono);text-align:right;" id="cfBearingVal">+0.50</span>
+              </div>
+              <div class="slider-item">
+                <span>Hazard / Priority Prox</span>
+                <input type="range" id="cfHazard" min="0" max="1" step="0.02" value="0.68" />
+                <span class="text-amber" style="font-family:var(--mono);text-align:right;" id="cfHazardVal">0.68</span>
+              </div>
+            </div>
+
+            <div class="cf-compare">
+              <div class="cf-cell">
+                <span class="cf-label">Neural Raw Action</span>
+                <span class="cf-val text-violet" id="cfRawOut">ω +0.00 · v +0.00</span>
+                <span class="kpi-sub" id="cfDeltaOut">Δω +0.00 · Δv +0.00</span>
+              </div>
+              <div class="cf-cell">
+                <span class="cf-label">CBF Safe Output</span>
+                <span class="cf-val text-emerald" id="cfSafeOut">ω +0.00 · v +0.00</span>
+                <span class="kpi-sub" id="cfMarginOut">Margin: 32%</span>
+              </div>
+              <div class="cf-cell">
+                <span class="cf-label">Guardrail Status</span>
+                <span class="cf-val text-amber" id="cfShieldState">INTERVENED</span>
+                <span class="kpi-sub" id="cfShieldReason">HAZARD_BARRIER</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- TAB 03: EVOLUTION ANALYTICS                                         -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section class="view-panel" id="view-analytics" data-view="analytics" hidden>
+      <div class="analytics-grid">
+        <div class="charts-row">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Multi-Generation Fitness &amp; Species Diversity</div>
+              <span class="badge badge-cyan" id="analyticsFitBadge">PEAK: 442.7</span>
+            </div>
+            <canvas id="fitnessChart" class="chart-canvas" width="590" height="262"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Responsible AI: Unshielded vs. CBF Shielded Violations</div>
+              <span class="badge badge-emerald" id="analyticsSafetyBadge">-100% VIOLATIONS</span>
+            </div>
+            <canvas id="safetyChart" class="chart-canvas" width="590" height="262"></canvas>
+          </div>
+        </div>
+
+        <div class="analytics-bottom">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Live Neuroevolution Experiment Controls</div>
+              <span class="badge badge-violet" id="expRuntimeBadge">BLX-α · ELITISM</span>
+            </div>
+
+            <div class="hp-grid">
+              <div class="hp-control">
+                <label>Population Size <span id="hpPopVal">24</span></label>
+                <input type="range" id="hpPop" min="12" max="40" step="4" value="24" />
+              </div>
+              <div class="hp-control">
+                <label>Mutation Rate <span id="hpMutVal">0.16</span></label>
+                <input type="range" id="hpMut" min="0.06" max="0.34" step="0.02" value="0.16" />
+              </div>
+              <div class="hp-control">
+                <label>Elite Carryover <span id="hpEliteVal">4</span></label>
+                <input type="range" id="hpElite" min="2" max="8" step="1" value="4" />
+              </div>
+              <div class="hp-control">
+                <label>Safety Penalty <span id="hpPenVal">18</span></label>
+                <input type="range" id="hpPen" min="6" max="34" step="2" value="18" />
+              </div>
+            </div>
+
+            <div class="btn-group" style="margin-top:auto;">
+              <button type="button" class="btn btn-primary" id="runExperimentBtn" style="flex:1;">⚡ Run 10-Gen Experiment (Live Headless)</button>
+              <button type="button" class="btn" id="restoreHistoryBtn">Restore Pre-Evolved Run</button>
+            </div>
+            <div class="hint-text" id="experimentStatusText">
+              Ready — runs genuine Float64Array neuroevolution in-browser (&lt; 0.5s) and deploys evolved elites live.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Verified Cross-Environment Learning &amp; Safety Benchmarks</div>
+              <span class="badge badge-emerald">REAL TRAINED GENOMES</span>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Environment</th>
+                  <th>Gen 0 → Champ</th>
+                  <th>10-Agent Swarm</th>
+                  <th>Stress CBF Guard</th>
+                </tr>
+              </thead>
+              <tbody id="benchmarkTableBody"></tbody>
+            </table>
+            <div class="hint-text" style="margin-top:auto;">
+              All pre-evolved champions were trained via <code>scripts/train-champions.js</code> using <code>EvolutionEngine</code> with zero external dependencies.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- TAB 04: SAFETY GUARDRAILS & EXPORT                                  -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section class="view-panel" id="view-safety" data-view="safety" hidden>
+      <div class="safety-grid">
+        <div class="safety-row">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Formal Control-Barrier Function (CBF) Audit Matrix</div>
+              <span class="badge badge-emerald">4 INVARIANTS ACTIVE</span>
+            </div>
+            <div class="invariant-list" id="invariantMatrix"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Adversarial Hazard-Wave Stress Test</div>
+              <button type="button" class="btn btn-primary" id="runStressBtn">🧪 Run Extreme Stress Test</button>
+            </div>
+
+            <div class="stress-panels">
+              <div class="stress-box danger">
+                <span class="badge badge-rose" style="align-self:flex-start;">UNSHIELDED AI</span>
+                <div>
+                  <div class="big-stat text-rose" id="stressUnViol">130</div>
+                  <div class="kpi-label">Safety Violations</div>
+                </div>
+                <div class="hint-text" id="stressUnDetail">Survival: 78.3% · Extreme wave</div>
+              </div>
+
+              <div class="stress-box safe">
+                <span class="badge badge-emerald" style="align-self:flex-start;">CBF SHIELDED AI</span>
+                <div>
+                  <div class="big-stat text-emerald" id="stressShViol">0</div>
+                  <div class="kpi-label">Safety Violations</div>
+                </div>
+                <div class="hint-text" id="stressShDetail">Survival: 100.0% · 2,380 shields</div>
+              </div>
+
+              <div class="stress-box delta">
+                <div class="kpi-label">VIOLATION DROP</div>
+                <div class="big-stat text-emerald" id="stressDropPct">-100%</div>
+                <div class="hint-text" id="stressEnvTag">WILDFIRE STRESS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="safety-row">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Champion Genome JSON Inspector &amp; Export</div>
+              <div class="btn-group">
+                <button type="button" class="btn" id="copyGenomeBtn">Copy JSON</button>
+                <button type="button" class="btn btn-emerald" id="downloadGenomeBtn">Download .json</button>
+              </div>
+            </div>
+            <pre class="code-box" id="genomePreviewBox"></pre>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Reproducible Zero-Dependency CLI &amp; Test Suite</div>
+              <span class="badge badge-cyan">0 DEPS · NODE 22+</span>
+            </div>
+            <pre class="code-box" id="cliPreviewBox"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

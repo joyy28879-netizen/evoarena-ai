@@ -1,0 +1,24 @@
+{
+  "name": "evoarena-ai",
+  "version": "1.0.0",
+  "description": "Zero-dependency browser-native Neuroevolution & Multi-Agent Reinforcement Learning Sandbox + Explainable & Responsible AI Lab",
+  "type": "module",
+  "main": "src/cli.js",
+  "scripts": {
+    "test": "node --test tests/evoarena.test.js",
+    "cli": "node src/cli.js --env wildfire --gens 12",
+    "benchmark": "node src/cli.js --all --gens 12 --json",
+    "train-champions": "node scripts/train-champions.js"
+  },
+  "keywords": [
+    "neuroevolution",
+    "multi-agent",
+    "reinforcement-learning",
+    "explainable-ai",
+    "responsible-ai",
+    "control-barrier-function",
+    "zero-dependency"
+  ],
+  "author": "joy yang",
+  "license": "MIT"
+}
